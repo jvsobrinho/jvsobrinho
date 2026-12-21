@@ -2,8 +2,12 @@ name: Snake Game
 
 on:
   schedule:
-    - cron: "0 3 * * *" # 1x por dia (00:00 UTC-3)
+    - cron: "0 3 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: snake-game-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
